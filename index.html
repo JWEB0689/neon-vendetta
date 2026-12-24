@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NEON VENDETTA — Night City Driving, Racing & Arena Fighting</title>
+<meta name="description" content="NEON VENDETTA: a free original 3D browser game. Free-roam a neon night city, run checkpoint street races, and throw down in rooftop arena fights.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌆</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./js/vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div id="cash">💵 $0</div>
+    <div id="mode-label">FREE ROAM</div>
+    <div id="timer"></div>
+  </div>
+  <div id="objective"></div>
+  <div id="nav-arrow" class="hidden">➤</div>
+  <canvas id="minimap" width="170" height="170"></canvas>
+  <div id="speedo"><span id="speed">0</span><small> MPH</small>
+    <div id="nitro-wrap"><div id="nitro-bar"></div></div>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<!-- Fight HUD -->
+<div id="fight-hud" class="hidden">
+  <div class="fighter-bar left">
+    <div class="fname">YOU <span id="p-rounds" class="rounds"></span></div>
+    <div class="hp-wrap"><div id="p-hp" class="hp"></div></div>
+    <div class="meter-wrap"><div id="p-meter" class="meter"></div></div>
+  </div>
+  <div id="fight-timer">60</div>
+  <div class="fighter-bar right">
+    <div class="fname"><span id="e-rounds" class="rounds"></span> VIPER</div>
+    <div class="hp-wrap"><div id="e-hp" class="hp enemy"></div></div>
+    <div class="meter-wrap"><div id="e-meter" class="meter"></div></div>
+  </div>
+  <div id="fight-banner"></div>
+</div>
+
+<!-- Menu -->
+<div id="menu">
+  <h1>NEON<span>VENDETTA</span></h1>
+  <p class="tag">One city. One car. One score to settle.</p>
+  <div class="menu-btns">
+    <button data-mode="roam">🏙️ FREE ROAM</button>
+    <button data-mode="race">🏁 STREET RACE</button>
+    <button data-mode="fight">🥊 ARENA FIGHT</button>
+  </div>
+  <div id="best-time"></div>
+  <div class="controls">
+    <div><b>DRIVE</b> WASD / Arrows · <b>Space</b> handbrake drift · <b>Shift</b> nitro · <b>C</b> camera · <b>R</b> reset car</div>
+    <div><b>FIGHT</b> A/D move · W jump · S block · <b>J</b> punch · <b>K</b> kick · <b>L</b> special (full meter)</div>
+    <div><b>Esc / P</b> pause · Drive into the glowing gates in the city to start a race or a fight · Grab 💵 cash</div>
+  </div>
+  <p class="foot">Original browser game built with Three.js · Best on desktop with keyboard · Touch controls on mobile</p>
+</div>
+
+<!-- Pause / results -->
+<div id="overlay" class="hidden">
+  <h2 id="overlay-title">PAUSED</h2>
+  <p id="overlay-text"></p>
+  <div class="menu-btns">
+    <button id="overlay-primary">RESUME</button>
+    <button id="overlay-menu">MAIN MENU</button>
+  </div>
+</div>
+
+<!-- Touch controls -->
+<div id="touch" class="hidden">
+  <div class="touch-left">
+    <button data-k="left">◀</button><button data-k="right">▶</button>
+  </div>
+  <div class="touch-right">
+    <button data-k="nitro">N₂O</button><button data-k="brake">▼</button><button data-k="gas">▲</button>
+  </div>
+</div>
+<div id="touch-fight" class="hidden">
+  <div class="touch-left">
+    <button data-k="left">◀</button><button data-k="right">▶</button><button data-k="jump">⤒</button>
+  </div>
+  <div class="touch-right">
+    <button data-k="block">🛡</button><button data-k="punch">👊</button><button data-k="kick">🦶</button><button data-k="special">⚡</button>
+  </div>
+</div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
