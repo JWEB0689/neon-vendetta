@@ -1,0 +1,57 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#07031a;font-family:'Segoe UI',system-ui,Arial,sans-serif;color:#fff;user-select:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hidden{display:none!important}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+#topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 18px}
+#cash{font-size:24px;font-weight:800;color:#5dff8f;text-shadow:0 0 12px #00ff6644,0 2px 4px #000}
+#mode-label{font-size:15px;font-weight:800;letter-spacing:3px;color:#ff2e88;text-shadow:0 0 14px #ff2e8888,0 2px 4px #000}
+#timer{font-size:24px;font-weight:800;color:#ffe95d;text-shadow:0 0 12px #ffcc0044,0 2px 4px #000;min-width:110px;text-align:right}
+#objective{position:absolute;top:56px;left:50%;transform:translateX(-50%);font-size:16px;font-weight:700;color:#cfe9ff;text-shadow:0 2px 6px #000;text-align:center;white-space:nowrap}
+#nav-arrow{position:absolute;top:92px;left:50%;transform:translateX(-50%) rotate(-90deg);font-size:34px;color:#ffe95d;text-shadow:0 0 16px #ffcc00;transform-origin:center}
+#minimap{position:absolute;left:16px;bottom:16px;border:2px solid #ff2e8866;border-radius:12px;background:#0a0620cc;box-shadow:0 0 20px #ff2e8833}
+#speedo{position:absolute;right:22px;bottom:18px;text-align:right;font-size:52px;font-weight:900;font-style:italic;color:#fff;text-shadow:0 0 18px #00d5ff88,0 3px 6px #000}
+#speedo small{font-size:16px;color:#00d5ff}
+#nitro-wrap{width:180px;height:10px;margin-left:auto;background:#ffffff22;border:1px solid #00d5ff88;border-radius:6px;overflow:hidden}
+#nitro-bar{height:100%;width:100%;background:linear-gradient(90deg,#0077ff,#00e5ff,#aef);transition:width .1s linear}
+#toast{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);font-size:30px;font-weight:900;color:#5dff8f;text-shadow:0 0 18px #00ff66,0 3px 6px #000;opacity:0;transition:opacity .25s;white-space:nowrap}
+
+/* ---------- Fight HUD ---------- */
+#fight-hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+.fighter-bar{position:absolute;top:18px;width:min(38vw,430px)}
+.fighter-bar.left{left:18px}.fighter-bar.right{right:18px;text-align:right}
+.fname{font-size:19px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 5px #000}
+.rounds{color:#ffe95d;letter-spacing:4px}
+.hp-wrap{height:22px;background:#30060f;border:2px solid #fff3;border-radius:6px;overflow:hidden;transform:skewX(-12deg)}
+.fighter-bar.right .hp-wrap{transform:skewX(12deg)}
+.hp{height:100%;width:100%;background:linear-gradient(90deg,#00e676,#b2ff59);transition:width .18s}
+.hp.enemy{background:linear-gradient(90deg,#ff1744,#ff9100);float:right}
+.meter-wrap{height:9px;margin-top:5px;background:#ffffff1c;border-radius:5px;overflow:hidden}
+.meter{height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#00e5ff);transition:width .15s}
+#fight-timer{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:38px;font-weight:900;color:#ffe95d;text-shadow:0 0 16px #ffcc0066,0 3px 6px #000}
+#fight-banner{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:min(11vw,96px);font-weight:900;font-style:italic;letter-spacing:2px;color:#ff2e2e;text-shadow:0 0 30px #ff0000aa,0 4px 0 #600,0 8px 24px #000;white-space:nowrap}
+
+/* ---------- Menu / overlay ---------- */
+#menu,#overlay{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 110%,#ff2e8833,transparent 55%),linear-gradient(#05021a99,#0a043073 55%,#1a053399);padding:20px}
+#menu h1{font-size:min(11vw,92px);font-weight:900;font-style:italic;line-height:.92;letter-spacing:2px;color:#00e5ff;text-shadow:0 0 8px #00e5ff,0 0 34px #00e5ff88,0 5px 0 #003a4d}
+#menu h1 span{display:block;color:#ff2e88;text-shadow:0 0 8px #ff2e88,0 0 38px #ff2e8899,0 5px 0 #4d0022}
+.tag{margin:14px 0 26px;font-size:18px;color:#d8ccff;letter-spacing:1px}
+.menu-btns{display:flex;flex-direction:column;gap:12px;align-items:center}
+.menu-btns button{pointer-events:auto;cursor:pointer;width:min(80vw,340px);padding:15px 20px;font-size:20px;font-weight:900;letter-spacing:2px;color:#fff;background:linear-gradient(90deg,#2a0a4a,#4a0a3a);border:2px solid #ff2e88;border-radius:12px;box-shadow:0 0 18px #ff2e8855,inset 0 0 18px #ff2e8833;transition:transform .12s,box-shadow .12s}
+.menu-btns button:hover{transform:scale(1.05);box-shadow:0 0 30px #ff2e88aa,inset 0 0 24px #ff2e8855;border-color:#00e5ff}
+#best-time{margin-top:16px;color:#ffe95d;font-weight:700;min-height:20px}
+.controls{margin-top:22px;font-size:14.5px;line-height:1.75;color:#bdb2e8}
+.controls b{color:#fff}
+.foot{margin-top:18px;font-size:12.5px;color:#7d72a8}
+#overlay h2{font-size:min(10vw,64px);font-weight:900;font-style:italic;color:#ffe95d;text-shadow:0 0 26px #ffcc0088,0 4px 0 #554400;margin-bottom:12px}
+#overlay-text{font-size:19px;color:#e6deff;margin-bottom:26px;white-space:pre-line;line-height:1.6}
+
+/* ---------- Touch ---------- */
+#touch,#touch-fight{position:fixed;inset:auto 0 0 0;z-index:6;display:none;justify-content:space-between;padding:0 14px 86px;pointer-events:none}
+.touch-left,.touch-right{display:flex;gap:12px;align-items:flex-end}
+#touch button,#touch-fight button{pointer-events:auto;width:68px;height:68px;border-radius:50%;border:2px solid #ffffff55;background:#1a0b3a99;color:#fff;font-size:24px;font-weight:800;touch-action:none}
+#touch button:active,#touch-fight button:active{background:#ff2e8899}
+@media (pointer:coarse){#touch,#touch-fight{display:flex}}
+@media (max-width:640px){#minimap{width:110px;height:110px}#speedo{font-size:36px}.controls{font-size:12.5px}}
